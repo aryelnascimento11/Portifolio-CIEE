@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre Mim | Aryel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    /* Estilos idênticos ao index para manter o padrão */
+    :root {
+      --bg-dark: #020617;
+      --primary: #38bdf8;
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+      --border: rgba(56, 189, 248, 0.2);
+    }
+    body { background: var(--bg-dark); color: var(--text-main); font-family: 'Poppins'; }
+    
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 8%; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 26px; font-weight: 800; color: var(--primary); text-decoration: none; }
+    nav a { text-decoration: none; color: var(--text-main); margin-left: 30px; font-weight: 500; }
+
+    .about-container {
+      max-width: 1000px;
+      margin: 100px auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 50px;
+      align-items: center;
+    }
+    
+    .about-img {
+        flex: 1;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+    }
+    .about-img img { width: 100%; display: block; filter: grayscale(30%); transition: 0.5s; }
+    .about-img img:hover { filter: grayscale(0%); transform: scale(1.05); }
+
+    .about-text { flex: 1.5; }
+    .about-text h2 { font-size: 40px; margin-bottom: 20px; }
+    .about-text h2 span { color: var(--primary); }
+    .about-text p { color: var(--text-dim); line-height: 1.8; margin-bottom: 20px; }
+    
+    .skills-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .badge {
+        padding: 8px 15px;
+        background: rgba(56, 189, 248, 0.1);
+        border: 1px solid var(--primary);
+        border-radius: 50px;
+        font-size: 13px;
+        color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+        .about-container { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">Aryel<span>.dev</span></a>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="sobre.html" style="color: var(--primary);">Sobre Mim</a>
+  </nav>
+</header>
+
+<section class="about-container">
+  <div class="about-img">
+    <img src="img/image.png" alt="Sobre Aryel">
+  </div>
+  
+  <div class="about-text">
+    <h2>Minha <span>Jornada</span></h2>
+    <p>
+      Olá! Eu sou o Aryel, um desenvolvedor focado em transformar problemas complexos em códigos simples e eficientes. 
+      Minha jornada na tecnologia começou pela curiosidade de entender como as coisas funcionavam por trás das telas.
+    </p>
+    <p>
+      Hoje, trabalho com o ecossistema Full Stack, unindo design de interface impecável com lógicas de back-end sólidas. 
+      Meu objetivo é sempre entregar valor real através de produtos digitais que impactam positivamente a vida das pessoas.
+    </p>
+    
+    <div class="skills-badges">
+      <span class="badge">JavaScript (ES6+)</span>
+      <span class="badge">React.js</span>
+      <span class="badge">Node.js</span>
+      <span class="badge">SQL & NoSQL</span>
+      <span class="badge">UI/UX Design</span>
+      <span class="badge">Git & GitHub</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

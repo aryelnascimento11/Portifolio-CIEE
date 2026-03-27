@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aryel | Full Stack Developer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-dark: #020617;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary-blue: #38bdf8;
+      --secondary-blue: #0ea5e9;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --border-color: #1e293b;
+      --card-bg: #0f172a;
+      --header-bg: rgba(2, 6, 23, 0.8);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Scrollbar Personalizada */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary-blue); }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 10%;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: transparent;
+      backdrop-filter: blur(0px);
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+
+    header.scrolled {
+      background: var(--header-bg);
+      backdrop-filter: blur(15px);
+      padding: 10px 10%;
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      letter-spacing: -1px;
+    }
+
+    nav a {
+      margin-left: 30px;
+      color: var(--text-light);
+      font-weight: 500;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav a:hover { color: var(--primary-blue); }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 40px;
+    }
+
+    .hero-text {
+      flex: 1;
+      z-index: 2;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(40px, 8vw, 64px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #fff, var(--primary-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 35px;
+      max-width: 500px;
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-image img {
+      width: 320px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Forma orgânica moderna */
+      border: 2px solid var(--primary-blue);
+      box-shadow: 0 0 50px var(--accent-glow);
+      animation: morphing 8s infinite alternate ease-in-out, float 4s infinite ease-in-out;
+    }
+
+    @keyframes morphing {
+      0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+      100% { border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Botões */
+    .btn-group { display: flex; gap: 15px; }
+
+    .btn {
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s;
+      cursor: pointer;
+      display: inline-block;
+      font-size: 15px;
+    }
+
+    .btn-primary {
+      background: var(--primary-blue);
+      color: var(--bg-dark);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-color);
+      color: var(--text-light);
+    }
+
+    .btn-outline:hover {
+      background: var(--border-color);
+      transform: translateY(-3px);
+    }
+
+    /* Cards */
+    section { padding: 100px 10%; }
+
+    h2 {
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 40px 30px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      transition: 0.4s;
+    }
+
+    .card:hover {
+      border-color: var(--primary-blue);
+      transform: translateY(-10px);
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .card i {
+      font-size: 35px;
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+    }
+
+    /* Formulário */
+    .contact-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    .input-group { margin-bottom: 20px; }
+
+    label { display: block; margin-bottom: 8px; font-size: 14px; color: var(--text-muted); }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: white;
+      outline: none;
+    }
+
+    input:focus, textarea:focus { border-color: var(--primary-blue); }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; text-align: center; padding-top: 150px; }
+      .hero-text p { margin: 0 auto 30px; }
+      .btn-group { justify-content: center; }
+      .hero-image { margin-top: 50px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="navbar">
+  <a href="#" class="logo">Aryel.dev</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="sobre.html">Sobre mim</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Desenvolvedor <br><span style="color: var(--primary-blue)">Full Stack</span></h1>
+    <p>Transformo ideias complexas em interfaces elegantes e sistemas de alta performance.</p>
+    <div class="btn-group">
+      <a href="#contato" class="btn btn-primary">Vamos conversar</a>
+      <a href="#" class="btn btn-outline">Ver Projetos</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://ui-avatars.com/api/?name=Aryel&background=0ea5e9&color=fff&size=512" alt="Aryel Dev">
+  </div>
+</section>
+
+<section id="servicos">
+  <h2>Especialidades</h2>
+  <div class="grid">
+    <div class="card">
+      <i class="fas fa-code"></i>
+      <h3>Front-end</h3>
+      <p>Interfaces reativas e modernas utilizando as melhores práticas de mercado.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-terminal"></i>
+      <h3>Back-end</h3>
+      <p>Arquiteturas escaláveis e APIs seguras para sustentar seu negócio.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-mobile-alt"></i>
+      <h3>Responsividade</h3>
+      <p>Seu site perfeito em qualquer tela, do smartphone ao desktop.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-database"></i>
+      <h3>Database</h3>
+      <p>Modelagem de dados inteligente para performance e consistência.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <h2>Fale Comigo</h2>
+  <div class="contact-container">
+    <form onsubmit="fakeSend(event)">
+      <div class="input-group">
+        <label>Nome</label>
+        <input type="text" placeholder="Seu nome completo" required>
+      </div>
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" placeholder="seu@email.com" required>
+      </div>
+      <div class="input-group">
+        <label>Mensagem</label>
+        <textarea rows="4" placeholder="Como posso te ajudar?"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%">Enviar agora</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Aryel.dev • Feito com foco em performance.</p>
+</footer>
+
+<script>
+  // Função de envio do formulário
+  function fakeSend(e){
+    e.preventDefault();
+    alert("🚀 Mensagem enviada! Entrarei em contato em breve.");
+    e.target.reset();
+  }
+
+  // Efeito do Header ao rolar
+  window.addEventListener('scroll', function() {
+    const header = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+</script>
+
+</body>
+</html>
